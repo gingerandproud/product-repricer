@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Products</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <div class="brand">Product Pricing Tool</div>
+      <nav class="nav">
+        <a class="nav__link" href="index.html">Companies</a>
+        <a class="nav__link nav__link--active" href="products.html">Products</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h1>Products</h1>
+
+      <div class="row row--between" style="margin-top:10px;">
+        <div class="row">
+          <div class="field field--small">
+            <span class="field__label">Company</span>
+            <select id="companySelect"></select>
+          </div>
+
+          <div class="field field--small">
+            <span class="field__label">Manual input RRP</span>
+            <select id="inputRrpVatMode">
+              <option value="inc">RRP inc VAT</option>
+              <option value="ex">RRP ex VAT</option>
+            </select>
+          </div>
+
+          <div class="field field--small">
+            <span class="field__label">Display prices</span>
+            <select id="displayVatMode">
+              <option value="inc">Inc VAT</option>
+              <option value="ex">Ex VAT</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="muted" id="companyInfo">—</div>
+      </div>
+
+      <div class="split">
+        <div class="panel">
+          <h2>Add product</h2>
+          <form id="productForm" class="form">
+            <div class="grid grid--4">
+              <label class="field">
+                <span class="field__label">Code</span>
+                <input id="pCode" type="text" maxlength="80" required />
+              </label>
+
+              <label class="field">
+                <span class="field__label">Product name</span>
+                <input id="pName" type="text" maxlength="220" required />
+              </label>
+
+              <label class="field">
+                <span class="field__label">RRP</span>
+                <input id="pRrp" type="number" step="0.01" min="0" inputmode="decimal" required />
+              </label>
+
+              <div class="field">
+                <span class="field__label">Preview</span>
+                <div class="row">
+                  <div class="pill">
+                    <span class="pill__k">Buying</span>
+                    <span class="pill__v" id="previewBuy">—</span>
+                  </div>
+                  <div class="pill">
+                    <span class="pill__k">Discounted sell</span>
+                    <span class="pill__v" id="previewSell">—</span>
+                  </div>
+                </div>
+                <div class="hint">Discounted sell uses whole-pound rounding (inc VAT) then .99.</div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn" type="submit">Add</button>
+              <span class="status" id="productStatus" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Import CSV</h2>
+          <p class="hint">Required headers: <b>price</b> (RRP), <b>code</b>, <b>product name</b>.</p>
+
+          <div class="field field--small" style="margin:10px 0 8px;">
+            <span class="field__label">CSV prices are</span>
+            <select id="importRrpVatMode">
+              <option value="ex">Ex VAT</option>
+              <option value="inc">Inc VAT</option>
+            </select>
+          </div>
+
+          <div class="import">
+            <input id="csvFile" type="file" accept=".csv,text/csv" />
+            <div class="row">
+              <button class="btn" id="importBtn" type="button">Import</button>
+              <button class="btn btn--ghost" id="clearAllBtn" type="button">Clear all products</button>
+            </div>
+            <div class="status" id="importStatus" aria-live="polite"></div>
+          </div>
+
+          <div class="row row--between">
+            <div class="field field--small">
+              <span class="field__label">Search</span>
+              <input id="searchInput" type="text" placeholder="Search by code or name..." />
+            </div>
+
+            <div class="row">
+              <button class="btn btn--ghost" id="exportBtn" type="button">Export CSV</button>
+              <button class="btn btn--ghost" id="exportFilteredBtn" type="button">Export filtered</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row row--between">
+        <h2>Product list</h2>
+        <div class="muted" id="countLabel">0 items</div>
+      </div>
+
+      <div class="tableWrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width: 140px;">Code</th>
+              <th>Product name</th>
+              <th style="width: 140px;">RRP</th>
+              <th style="width: 160px;">Buying price</th>
+              <th style="width: 200px;">Discounted sell price</th>
+              <th style="width: 120px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="productsTbody"></tbody>
+        </table>
+      </div>
+
+      <p class="hint">RRP is editable. CSV exports exclude RRP. Discounted sell uses whole-pound rounding (inc VAT) then .99.</p>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/csv.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

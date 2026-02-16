@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Companies</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <div class="brand">Product Pricing Tool</div>
+      <nav class="nav">
+        <a class="nav__link nav__link--active" href="index.html">Companies</a>
+        <a class="nav__link" href="products.html">Products</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h1>Companies</h1>
+
+      <div class="row row--between" style="margin-top:10px;">
+        <div class="field field--small">
+          <span class="field__label">Active company</span>
+          <select id="activeCompanySelect"></select>
+        </div>
+
+        <div class="row">
+          <button class="btn btn--ghost" id="exportCompaniesBtn" type="button">Export companies (JSON)</button>
+          <label class="btn btn--ghost" style="cursor:pointer;">
+            Import companies (JSON)
+            <input id="importCompaniesFile" type="file" accept="application/json" style="display:none;">
+          </label>
+        </div>
+      </div>
+
+      <hr style="border:0;border-top:1px solid rgba(38,49,66,0.65); margin:14px 0;">
+
+      <h2>Add / edit company</h2>
+      <form id="companyForm" class="form">
+        <input type="hidden" id="companyId" />
+
+        <div class="grid">
+          <label class="field">
+            <span class="field__label">Company name</span>
+            <input id="companyName" type="text" maxlength="120" required />
+          </label>
+
+          <label class="field">
+            <span class="field__label">VAT rate (%)</span>
+            <input id="vatRate" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="20" required />
+          </label>
+        </div>
+
+        <div class="grid">
+          <label class="field">
+            <span class="field__label">Buying discount from RRP (%)</span>
+            <input id="buyDiscountPct" type="number" min="0" max="100" step="0.01" inputmode="decimal" required />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Selling discount from RRP (%)</span>
+            <input id="sellDiscountPct" type="number" min="0" max="100" step="0.01" inputmode="decimal" required />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button class="btn" type="submit" id="saveCompanyBtn">Save company</button>
+          <button class="btn btn--ghost" type="button" id="newCompanyBtn">New</button>
+          <button class="btn btn--ghost" type="button" id="deleteCompanyBtn">Delete</button>
+          <span class="status" id="companyStatus" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Companies list</h2>
+      <div class="tableWrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th style="width:140px;">VAT %</th>
+              <th style="width:180px;">Buying discount %</th>
+              <th style="width:190px;">Selling discount %</th>
+              <th style="width:120px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="companiesTbody"></tbody>
+        </table>
+      </div>
+      <p class="hint">Discounted sell price is rounded to the nearest whole pound (inc VAT), then set to .99.</p>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/company.js"></script>
+</body>
+</html>
